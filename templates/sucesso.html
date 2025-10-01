@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Sucesso!</title>
+</head>
+<body>
+    <div class="linha">
+        <div class="perfil">
+            <h1>✅ Dados Salvos!</h1>
+            <div class="dados-salvos">
+                <p><strong>Nome:</strong> {{ nome }}</p>
+                <p><strong>Email:</strong> {{ email }}</p>
+            </div>
+            <div class="botoes">
+                <a href="{{ url_for('index') }}" class="btn-voltar">↩️ Voltar</a>
+                <a href="{{ url_for('tabela') }}" class="btn-tabela">📊 Conferir Tabela</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Login</title>
+</head>
+<body>
+    <div class="linha">
+        <div class="perfil">
+            <h1>Faça seu login!</h1>
+            <form action="/salvar_usuario" method="POST">
+                <div class="grupo-nome">
+                    <input required type="text" id="nome" name="nome">
+                    <label for="nome">Nome</label>
+                </div>
+                <div class="grupo-nome">
+                    <input required type="email" id="email" name="email">
+                    <label for="email">Email</label>
+                </div>
+                <div class="botoes">
+                    <button type="submit">Confirmar</button>
+                    <a href="{{ url_for('tabela') }}" class="btn-tabela">Conferir Tabela</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

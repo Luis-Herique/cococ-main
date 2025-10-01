@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 🔗 MESMO MÉTODO AQUI -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Tabela de Usuários</title>
+</head>
+<body>
+    <div class="tabela-container">
+        <h1>👥 Usuários Cadastrados</h1>
+        <!-- 🔗 Link com url_for -->
+        <a href="{{ url_for('index') }}" class="voltar-btn">↩️ Voltar ao Login</a>
+        
+        {% if usuarios %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Data de Cadastro</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario.id }}</td>
+                    <td>{{ usuario.nome }}</td>
+                    <td>{{ usuario.email }}</td>
+                    <td>{{ usuario.data_cadastro }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="sem-dados">Nenhum usuário cadastrado ainda.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
