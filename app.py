@@ -3,7 +3,7 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-# Lista temporária em memória (substitui o MySQL)
+# Lista em memória (sem MySQL)
 usuarios_temporarios = []
 
 @app.route('/')
@@ -15,19 +15,16 @@ def salvar_usuario():
     nome = request.form['nome']
     email = request.form['email']
     
-    try:
-        # Adiciona à lista temporária (simula banco de dados)
-        novo_usuario = {
-            'id': len(usuarios_temporarios) + 1,
-            'nome': nome,
-            'email': email,
-            'data_cadastro': datetime.now()
-        }
-        usuarios_temporarios.append(novo_usuario)
-        
-        return redirect(url_for('sucesso', nome=nome, email=email))
-    except Exception as e:
-        return f"Erro: {str(e)}"
+    # Salva na lista temporária
+    novo_usuario = {
+        'id': len(usuarios_temporarios) + 1,
+        'nome': nome,
+        'email': email,
+        'data_cadastro': datetime.now()
+    }
+    usuarios_temporarios.append(novo_usuario)
+    
+    return redirect(url_for('sucesso', nome=nome, email=email))
 
 @app.route('/sucesso')
 def sucesso():
@@ -37,10 +34,7 @@ def sucesso():
 
 @app.route('/tabela')
 def tabela():
-    try:
-        return render_template('tabela.html', usuarios=usuarios_temporarios)
-    except Exception as e:
-        return f"Erro: {str(e)}"
+    return render_template('tabela.html', usuarios=usuarios_temporarios)
 
 if __name__ == '__main__':
     app.run(debug=True)
